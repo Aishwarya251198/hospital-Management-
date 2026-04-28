@@ -13,7 +13,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 RUN composer install
 
-# 👇 IMPORTANT LINE
-WORKDIR /app/public
+# Laravel needs storage permission
+RUN chmod -R 777 storage bootstrap/cache
 
-CMD ["php", "-S", "0.0.0.0:10000", "server.php"]
+# 👇 VERY IMPORTANT
+CMD php artisan serve --host=0.0.0.0 --port=10000
